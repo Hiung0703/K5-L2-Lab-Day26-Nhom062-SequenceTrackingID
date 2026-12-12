@@ -13,10 +13,10 @@ Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nh�
 | STT | Họ tên | MSSV | Email | Khúc (frame) | Vai trò |
 | --: | ------ | ---- | ----- | ------------ | ------- |
 |   1 | HỒ XUÂN HÙNG | 2A202603062 | hohung16124@gmail.com | 0–3 | Trưởng nhóm, ghép tệp, quản lý repo |
-|   2 | NGUYỄN KHOA MINH | 2A202603160 | nguyenkhoaminh0104@gmail.com | 3–6 | Giữ guideline, ghi `QUYET_DINH.md` |
-|   3 | VŨ THỊ NHUNG | 2A202603156 | vuthinhung061005@gmail.com | 6–9 | Giữ sổ ID, ghi `SO_ID.csv` |
-|   4 | CAO THỊ THÚY HIỀN | 2A202603193 | hiwn1222@gmail.com | 9–12 | QC, ghi `KIEM_CHEO.md` |
-|   5 | NGUYỄN XUÂN ANH | 2A202603117 | anhhnguyenkaz@gmail.com | 12–17 | Kiểm hướng và kích thước |
+|   2 | NGUYỄN KHOA MINH | 2A202603160 | nguyenkhoaminh0104@gmail.com | 3–6 | Giữ guideline, ghi `QUYET_DINH.md`; Hiền hỗ trợ tổng hợp ca khó |
+|   3 | VŨ THỊ NHUNG | 2A202603156 | vuthinhung061005@gmail.com | 6–9 | Giữ `SO_ID.csv` và cấp gid; Hiền hỗ trợ kiểm tra trùng/thiếu gid |
+|   4 | CAO THỊ THÚY HIỀN | 2A202603193 | hiwn1222@gmail.com | 9–12 | QC chính, `KIEM_CHEO.md`; hỗ trợ guideline, SO_ID và rà CSV khác biệt |
+|   5 | NGUYỄN XUÂN ANH | 2A202603117 | anhhnguyenkaz@gmail.com | 12–17 | Kiểm hướng/kích thước; Hiền hỗ trợ rà các lỗi hình học sau ghép |
 |   6 | NGUYỄN ANH THƯ | 2A202603084 | 26ai.thuna@vinuni.edu.vn | 17–24 | Viết báo cáo nhóm |
 
 *STT được sắp theo thứ tự khúc frame để khớp với `1.json`…`6.json`; thông tin thành viên lấy theo danh sách nhóm đã cung cấp.*

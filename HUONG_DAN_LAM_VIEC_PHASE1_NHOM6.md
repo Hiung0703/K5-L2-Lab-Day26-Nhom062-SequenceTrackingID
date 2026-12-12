@@ -19,10 +19,10 @@ STT là thứ tự làm việc và đồng thời là số trong tên file JSON.
 | STT | Thành viên | Khúc Phase 1 | Vai trò chính | Đầu việc bắt buộc |
 |---:|---|---:|---|---|
 | 1 | HỒ XUÂN HÙNG — Lead | 0–3 | Điều phối, ghép, repo | Fork/public/collaborator; tạo task `P1`; chép các sổ mẫu; chạy `ghep.py`; quản lý commit/push và form Phase 1. |
-| 2 | NGUYỄN KHOA MINH | 3–6 | Giữ guideline | Ghi các ca khó, cách chốt và frame minh họa vào `QUYET_DINH.md`; gán đúng khúc; kiểm chéo STT 3. |
-| 3 | VŨ THỊ NHUNG | 6–9 | Giữ sổ ID | Chuẩn bị quy ước `gid` cho Phase 2 trong `SO_ID.csv`; trong Phase 1 để trống `gid`; kiểm chéo STT 4. |
-| 4 | CAO THỊ THÚY HIỀN | 9–12 | QC | Ghi lỗi kiểm chéo và trạng thái sửa trong `KIEM_CHEO.md`; kiểm chéo STT 5. |
-| 5 | NGUYỄN XUÂN ANH | 12–17 | Kiểm hướng/kích thước | Rà hướng, kích thước tại frame gối; tổng hợp các dòng khác biệt sau khi Lead ghép; kiểm chéo STT 6. |
+| 2 | NGUYỄN KHOA MINH | 3–6 | Giữ guideline | Ghi ca khó vào `QUYET_DINH.md`, kiểm chéo STT 3; Hiền hỗ trợ tổng hợp và chuẩn hóa quyết định. |
+| 3 | VŨ THỊ NHUNG | 6–9 | Giữ sổ ID | Chuẩn bị `SO_ID.csv` cho Phase 2, kiểm chéo STT 4; Hiền kiểm tra danh sách gid trùng/thiếu trước khi ghép. |
+| 4 | CAO THỊ THÚY HIỀN | 9–12 | QC và hỗ trợ liên vai | Ghi `KIEM_CHEO.md`, rà `khac_biet*.csv`, hỗ trợ `QUYET_DINH.md` và kiểm tra `SO_ID.csv`; kiểm chéo STT 5. |
+| 5 | NGUYỄN XUÂN ANH | 12–17 | Kiểm hướng/kích thước | Rà hình học tại frame gối, kiểm chéo STT 6; Hiền hỗ trợ rà lỗi hình học trong CSV sau ghép. |
 | 6 | NGUYỄN ANH THƯ | 17–24 | Báo cáo | Ghi lại số liệu và tiến độ; chuẩn bị nội dung `group_report.md`; kiểm chéo vòng về STT 1. |
 
 ### Nguyên tắc trách nhiệm
@@ -172,8 +172,8 @@ Ngoài ra, ở thư mục gốc phải có `TEAM.md`, `QUYET_DINH.md` và `KIEM_
 | 1 | HỒ XUÂN HÙNG | `0–3` | `nop_bai/p1/1.json`, `nop_bai/p1/goc/1.json` | Lưu bản gốc, điều phối ghép, chạy tự kiểm, quản lý commit và nộp form. |
 | 2 | NGUYỄN KHOA MINH | `3–6` | `nop_bai/p1/2.json`, `nop_bai/p1/goc/2.json` | Gán đủ khúc, kiểm chéo STT 3, cập nhật `QUYET_DINH.md` khi có ca khó. |
 | 3 | VŨ THỊ NHUNG | `6–9` | `nop_bai/p1/3.json`, `nop_bai/p1/goc/3.json` | Gán đủ khúc, kiểm chéo STT 4, xác nhận `gid` để trống trong Phase 1. |
-| 4 | CAO THỊ THÚY HIỀN | `9–12` | `nop_bai/p1/4.json`, `nop_bai/p1/goc/4.json` | Điều phối QC, kiểm chéo STT 5, ghi lỗi và trạng thái sửa vào `KIEM_CHEO.md`. |
-| 5 | NGUYỄN XUÂN ANH | `12–17` | `nop_bai/p1/5.json`, `nop_bai/p1/goc/5.json` | Kiểm hướng/kích thước tại frame gối, kiểm chéo STT 6 và rà CSV khác biệt. |
+| 4 | CAO THỊ THÚY HIỀN | `9–12` | `nop_bai/p1/4.json`, `nop_bai/p1/goc/4.json` | Điều phối QC, ghi `KIEM_CHEO.md`, hỗ trợ Minh/Nhung/Xuân Anh rà quyết định, gid và CSV. |
+| 5 | NGUYỄN XUÂN ANH | `12–17` | `nop_bai/p1/5.json`, `nop_bai/p1/goc/5.json` | Kiểm hướng/kích thước tại frame gối, kiểm chéo STT 6; Hiền hỗ trợ rà lỗi hình học sau ghép. |
 | 6 | NGUYỄN ANH THƯ | `17–24` | `nop_bai/p1/6.json`, `nop_bai/p1/goc/6.json` | Gán đủ khúc, kiểm chéo STT 1, tổng hợp số liệu cho báo cáo nhóm. |
 
 Các khúc gối nhau tại frame `3`, `6`, `9`, `12`, `17`. Người phụ trách phải giữ lại bản gốc trong `goc/` trước khi sửa theo kiểm chéo.
@@ -228,10 +228,10 @@ Phase 2 bắt đầu **sau khi Phase 1 đã được chốt**. Không mở lại
 | STT | Thành viên | Khúc frame | Trách nhiệm Phase 2 |
 |---:|---|---|---|
 | 1 | HỒ XUÂN HÙNG | `0–3` | Gộp Track khúc đầu, cấp `gid` đầu tiên, giữ `SO_ID.csv`, ghép và quản lý repo. |
-| 2 | NGUYỄN KHOA MINH | `3–6` | Nhận `gid` ở frame gối từ STT 1, cấp số mới, ghi ca khó vào `QUYET_DINH.md`. |
-| 3 | VŨ THỊ NHUNG | `6–9` | Nhận/gán `gid` theo `SO_ID.csv`, kiểm tra tính liên tục của Track. |
-| 4 | CAO THỊ THÚY HIỀN | `9–12` | QC Track, kiểm tra lỗi đổi ID và ghi vào `KIEM_CHEO.md`. |
-| 5 | NGUYỄN XUÂN ANH | `12–17` | Kiểm kích thước, hướng và màu Instance tại các frame nối. |
+| 2 | NGUYỄN KHOA MINH | `3–6` | Nhận `gid` ở frame gối, cấp số mới, ghi ca khó; Hiền hỗ trợ tổng hợp quyết định. |
+| 3 | VŨ THỊ NHUNG | `6–9` | Nhận/gán `gid` theo `SO_ID.csv`, kiểm tra Track; Hiền rà trùng/thiếu gid. |
+| 4 | CAO THỊ THÚY HIỀN | `9–12` | QC Track, `KIEM_CHEO.md`, rà `khac_biet_p2.csv` và hỗ trợ kiểm ID/hình học. |
+| 5 | NGUYỄN XUÂN ANH | `12–17` | Kiểm kích thước, hướng và màu Instance; Hiền hỗ trợ xử lý lỗi hình học trong CSV. |
 | 6 | NGUYỄN ANH THƯ | `17–24` | Gộp Track khúc cuối, kiểm chéo STT 1 và tổng hợp số liệu báo cáo. |
 
 ### 11.3 Cách gộp cuboid thành Track
