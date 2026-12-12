@@ -148,3 +148,65 @@ Tập trung vào frame gối `3`, `6`, `9`, `12`, `17` và các vật dễ nhầ
 - [RUBRIC.md](RUBRIC.md) — tiêu chí 100 điểm.
 - [RULES.md](RULES.md) — liêm chính, AI, dữ liệu và bảo mật.
 - [SUBMISSION.md](SUBMISSION.md) — cấu trúc repo và quy định nộp.
+
+## 10. Quy trình bàn giao và nộp bài Phase 1 theo phân công
+
+### 10.1 Sản phẩm bắt buộc
+
+Trước khi nộp Phase 1, thư mục phải có đúng các sản phẩm chính:
+
+```text
+nop_bai/p1/
+  1.json ... 6.json          # bản sau kiểm chéo của từng thành viên
+  nhom.json                  # bản cuboid ghép toàn nhóm
+  goc/
+    1.json ... 6.json        # bản gốc cá nhân trước kiểm chéo
+```
+
+Ngoài ra, ở thư mục gốc phải có `TEAM.md`, `QUYET_DINH.md` và `KIEM_CHEO.md`.
+
+### 10.2 Bàn giao theo từng thành viên
+
+| STT | Thành viên | Khúc phụ trách | File phải bàn giao | Việc phải xác nhận |
+|---:|---|---:|---|---|
+| 1 | HỒ XUÂN HÙNG | `0–3` | `nop_bai/p1/1.json`, `nop_bai/p1/goc/1.json` | Lưu bản gốc, điều phối ghép, chạy tự kiểm, quản lý commit và nộp form. |
+| 2 | NGUYỄN KHOA MINH | `3–6` | `nop_bai/p1/2.json`, `nop_bai/p1/goc/2.json` | Gán đủ khúc, kiểm chéo STT 3, cập nhật `QUYET_DINH.md` khi có ca khó. |
+| 3 | VŨ THỊ NHUNG | `6–9` | `nop_bai/p1/3.json`, `nop_bai/p1/goc/3.json` | Gán đủ khúc, kiểm chéo STT 4, xác nhận `gid` để trống trong Phase 1. |
+| 4 | CAO THỊ THÚY HIỀN | `9–12` | `nop_bai/p1/4.json`, `nop_bai/p1/goc/4.json` | Điều phối QC, kiểm chéo STT 5, ghi lỗi và trạng thái sửa vào `KIEM_CHEO.md`. |
+| 5 | NGUYỄN XUÂN ANH | `12–17` | `nop_bai/p1/5.json`, `nop_bai/p1/goc/5.json` | Kiểm hướng/kích thước tại frame gối, kiểm chéo STT 6 và rà CSV khác biệt. |
+| 6 | NGUYỄN ANH THƯ | `17–24` | `nop_bai/p1/6.json`, `nop_bai/p1/goc/6.json` | Gán đủ khúc, kiểm chéo STT 1, tổng hợp số liệu cho báo cáo nhóm. |
+
+Các khúc gối nhau tại frame `3`, `6`, `9`, `12`, `17`. Người phụ trách phải giữ lại bản gốc trong `goc/` trước khi sửa theo kiểm chéo.
+
+### 10.3 Các bước nộp theo thứ tự
+
+1. **Mỗi thành viên xuất dữ liệu:** dùng `Backup Task` trong CVAT, lấy `annotations.json`, không dùng CVAT XML/COCO/YOLO.
+2. **Đặt file cá nhân:** đổi tên thành `<STT>.json`, chép bản y hệt vào `nop_bai/p1/goc/<STT>.json`.
+3. **Báo bàn giao:** gửi vào nhóm tên file, số cuboid, frame đã làm và xác nhận `gid` đang để trống.
+4. **Kiểm chéo vòng:** STT 1 kiểm STT 2, STT 2 kiểm STT 3, …, STT 6 kiểm STT 1; chủ khúc tự sửa lỗi.
+5. **Lead ghép:** chạy `tools/ghep.py` với đủ 6 file, đọc `khac_biet_p1.csv`, xử lý từng dòng và ghép lại sau khi sửa.
+6. **Tạo file nhóm:** chép kết quả ghép cuối thành `nop_bai/p1/nhom.json`; không dùng file ghép chưa xử lý CSV.
+7. **Tự kiểm:** chạy:
+
+   ```powershell
+   python tools/kiem_tra.py --phase 1 --so-nguoi 6
+   ```
+
+   Chỉ được nộp khi công cụ báo `0 lỗi`.
+
+8. **Kiểm tra Git:** chạy `git status --short`; không được có `data/`, `task.json`, backup zip, file giải nén CVAT, `.env`, token hoặc mật khẩu trong phần chuẩn bị commit.
+9. **Commit mốc Phase 1:** Lead commit với message chính xác `Phase 1` và push lên repo public.
+10. **Nộp form:** Lead tải `nop_bai/p1/nhom.json`, nhập mã 7 ký tự đầu của commit `Phase 1`, link repo và thông tin thành viên.
+11. **Xác nhận sau nộp:** cả nhóm mở repo ở cửa sổ ẩn danh; kiểm tra file `nhom.json` tồn tại, tải được và dung lượng dưới 10 MB.
+
+### 10.4 Checklist xác nhận trước khi bấm Submit
+
+- [ ] Đủ `1.json` đến `6.json`.
+- [ ] Đủ `goc/1.json` đến `goc/6.json` và bản gốc không bị sửa.
+- [ ] `nhom.json` có đủ frame `0–24`, đúng 5 class và chưa có `gid`.
+- [ ] `QUYET_DINH.md` có quyết định từ bước hiệu chỉnh frame 0 và 12.
+- [ ] `KIEM_CHEO.md` có lỗi cụ thể và trạng thái sửa.
+- [ ] `khac_biet_p1.csv` đã được xử lý hết.
+- [ ] `kiem_tra.py --phase 1 --so-nguoi 6` báo `0 lỗi`.
+- [ ] Commit `Phase 1` đã push; ghi đúng 7 ký tự đầu vào form.
+- [ ] File tải lên form là `nop_bai/p1/nhom.json`, không phải backup `.zip`.
