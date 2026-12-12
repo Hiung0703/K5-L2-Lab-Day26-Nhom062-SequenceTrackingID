@@ -21,6 +21,10 @@ Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nh�
 
 *STT được sắp theo thứ tự khúc frame để khớp với `1.json`…`6.json`; thông tin thành viên lấy theo danh sách nhóm đã cung cấp.*
 
+### Điều chỉnh khúc Phase 2
+
+Phase 1 giữ nguyên khúc trong bảng trên. Phase 2 phân công: STT 1 **0–3**, STT 2 **3–6**, STT 3 **6–9**, STT 4 **9–14**, STT 5 **14–17**, STT 6 **17–24**; các khúc kề nhau gối một frame. Nhóm thống nhất dùng `gid` trong [SO_ID.csv](SO_ID.csv) trên máy trưởng nhóm làm chuẩn và đối chiếu vật tại frame gối trước khi ghép.
+
 ## Cá nhân
 
 Mỗi thành viên đồng thời tạo một báo cáo riêng trong `report/team/` theo dạng:
@@ -33,9 +37,9 @@ Ví dụ: `report/team/20241234_NguyenVanAn.md`.
 
 ### Cao Thị Thúy Hiền - 2A202603193
 
-- **STT & khúc phụ trách:** STT `4` — Phase 1: frame `9–12`; Phase 2: frame `9–14` (gối frame `9` với STT 3, frame `14` với STT 5).
-- **Vai trò & phần việc cụ thể:** QC chính (`KIEM_CHEO.md`), hỗ trợ guideline, `SO_ID.csv` và rà các dòng khác biệt trong `khac_biet*.csv`; gộp Track và gán `gid` khúc `9–14`.
-- **Bằng chứng:** `nop_bai/p2/goc/4.json`, `nop_bai/p2/4.json`, `KIEM_CHEO.md`, [report/team/2A202603193_CaoThiThuyHien.md](report/team/2A202603193_CaoThiThuyHien.md).
+- **STT & khúc phụ trách:** STT 4 — Phase 1: 9–12; Phase 2: 9–14.
+- **Vai trò:** QC chính, hỗ trợ guideline và sổ ID, gộp Track trong khúc phụ trách.
+- **Bằng chứng:** `nop_bai/p2/goc/4.json`, `nop_bai/p2/4.json`, `KIEM_CHEO.md` và báo cáo cá nhân.
 
 ### <HoVaTen>-<MSSV>
 
