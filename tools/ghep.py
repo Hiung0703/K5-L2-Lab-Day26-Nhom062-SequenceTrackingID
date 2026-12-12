@@ -22,6 +22,11 @@ CHIA = {4: [(0, 4), (4, 9), (9, 15), (15, 24)],
         5: [(0, 3), (3, 7), (7, 11), (11, 16), (16, 24)],
         6: [(0, 3), (3, 6), (6, 9), (9, 12), (12, 17), (17, 24)]}
 
+# Phase 2 only: Hiền nhận thêm hai frame từ khúc của Xuân Anh.
+# Phase 1 vẫn dùng CHIA[6] ở trên để giữ nguyên lịch sử chấm cá nhân.
+CHIA_TRACK = {4: CHIA[4], 5: CHIA[5],
+              6: [(0, 3), (3, 6), (6, 9), (9, 14), (14, 17), (17, 24)]}
+
 
 def doc(path):
     if zipfile.is_zipfile(path):
@@ -199,7 +204,8 @@ def main():
         docs = [doc(p) for p in a.tep]
     except (OSError, ValueError, json.JSONDecodeError) as e:
         ap.error(f"không đọc được tệp đầu vào: {e}")
-    ket, loi = ghep(docs, CHIA[len(a.tep)], a.track)
+    chia = CHIA_TRACK if a.track else CHIA
+    ket, loi = ghep(docs, chia[len(a.tep)], a.track)
     with zipfile.ZipFile(a.goc) as src, zipfile.ZipFile(a.ra, "w", zipfile.ZIP_DEFLATED) as dst:
         for name in src.namelist():
             dst.writestr(name, json.dumps([ket]) if name == "annotations.json" else src.read(name))

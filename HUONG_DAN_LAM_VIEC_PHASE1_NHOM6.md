@@ -230,9 +230,11 @@ Phase 2 bắt đầu **sau khi Phase 1 đã được chốt**. Không mở lại
 | 1 | HỒ XUÂN HÙNG | `0–3` | Gộp Track khúc đầu, cấp `gid` đầu tiên, giữ `SO_ID.csv`, ghép và quản lý repo. |
 | 2 | NGUYỄN KHOA MINH | `3–6` | Nhận `gid` ở frame gối, cấp số mới, ghi ca khó; Hiền hỗ trợ tổng hợp quyết định. |
 | 3 | VŨ THỊ NHUNG | `6–9` | Nhận/gán `gid` theo `SO_ID.csv`, kiểm tra Track; Hiền rà trùng/thiếu gid. |
-| 4 | CAO THỊ THÚY HIỀN | `9–12` | QC Track, `KIEM_CHEO.md`, rà `khac_biet_p2.csv` và hỗ trợ kiểm ID/hình học. |
-| 5 | NGUYỄN XUÂN ANH | `12–17` | Kiểm kích thước, hướng và màu Instance; Hiền hỗ trợ xử lý lỗi hình học trong CSV. |
+| 4 | CAO THỊ THÚY HIỀN | `9–14` | QC Track, `KIEM_CHEO.md`, rà `khac_biet_p2.csv` và hỗ trợ kiểm ID/hình học. |
+| 5 | NGUYỄN XUÂN ANH | `14–17` | Kiểm kích thước, hướng và màu Instance; Hiền hỗ trợ xử lý lỗi hình học trong CSV. |
 | 6 | NGUYỄN ANH THƯ | `17–24` | Gộp Track khúc cuối, kiểm chéo STT 1 và tổng hợp số liệu báo cáo. |
+
+Phase 2 dùng khúc riêng này, **không thay đổi** khúc Phase 1 đã nộp. Các frame gối Phase 2 là `3`, `6`, `9`, `14`, `17`.
 
 ### 11.3 Cách gộp cuboid thành Track
 
