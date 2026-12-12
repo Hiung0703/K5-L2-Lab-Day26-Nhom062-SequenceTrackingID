@@ -1,8 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$Server = "http://localhost:8080",
-    [string]$Backup = "cvat/d26_nhom_backup.zip",
-    [switch]$AllowOtherVersion
+    [string]$Backup = "cvat/d26_nhom_backup.zip"
 )
 
 $ErrorActionPreference = "Stop"
@@ -19,26 +18,35 @@ function Get-CvatAbout {
 
 $cli = Get-Command cvat-cli -ErrorAction SilentlyContinue
 if (-not $cli) {
+    $python = Get-Command python -ErrorAction SilentlyContinue
+    if ($python) {
+        $globalCli = Join-Path (Split-Path $python.Source -Parent) "Scripts\cvat-cli.exe"
+        if (Test-Path -LiteralPath $globalCli) {
+            $cli = Get-Item -LiteralPath $globalCli
+        }
+    }
+}
+if (-not $cli) {
     $localCli = Join-Path $PSScriptRoot "..\.venv\Scripts\cvat-cli.exe"
     if (Test-Path -LiteralPath $localCli) {
         $cli = Get-Item -LiteralPath $localCli
-    } else {
-        throw "Chưa tìm thấy cvat-cli. Cài một lần bằng: python -m pip install cvat-cli"
     }
+}
+if (-not $cli) {
+    throw "cvat-cli was not found. Install it with: python -m pip install cvat-cli"
 }
 
 $backupPath = (Resolve-Path -LiteralPath $Backup -ErrorAction Stop).Path
 $about = Get-CvatAbout
 Write-Host "CVAT: $($about.version) - $($about.name)"
+Write-Host "Creating task from backup: $backupPath"
+Write-Host "CVAT CLI will ask for username/password unless CVAT_ACCESS_TOKEN is configured."
 
-Write-Host "Tạo task từ backup: $backupPath"
-Write-Host "CVAT CLI sẽ hỏi username/password nếu bạn chưa cấu hình CVAT_ACCESS_TOKEN."
-
-# Không truyền mật khẩu/token trên command line và không ghi credential vào repo.
+# Do not pass or store passwords/tokens in the repository.
 & $cli.Source --server-host $Server task create-from-backup $backupPath
 
 if ($LASTEXITCODE -ne 0) {
-    throw "CVAT CLI tạo task thất bại, mã lỗi $LASTEXITCODE. Kiểm tra trang Requests trong CVAT."
+    throw "CVAT CLI failed with exit code $LASTEXITCODE. Check the Requests page in CVAT."
 }
 
-Write-Host "Đã gửi yêu cầu tạo task. Mở CVAT -> Requests, chờ Finished, rồi đổi tên task thành P1."
+Write-Host "Task creation request sent. Open CVAT -> Requests, wait for Finished, then rename the task to P1."
