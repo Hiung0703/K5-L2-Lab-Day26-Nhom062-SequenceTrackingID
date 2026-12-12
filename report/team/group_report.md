@@ -17,6 +17,8 @@ Kết quả hiệu chỉnh frame 0 và 12, ý kiến khác nhau và quyết đ�
 
 Chưa có số liệu ghép đầu và sau sửa được đối chiếu với `khac_biet_p1.csv` và `khac_biet_p2.csv`. Nhóm cần điền số dòng và loại lỗi từ những tệp thực tế; không suy ra số bất đồng từ số đối tượng CVAT.
 
+Lần ghép Phase 2 hiện tại dùng sáu khúc sau kiểm được tách từ cùng task 82: công cụ tạo 22 Track và báo 0 dòng khác biệt. Các đầu vào chung nguồn nên kết quả này không đại diện cho mức đồng thuận giữa sáu bản cá nhân độc lập; cần mở bản ghép trong CVAT để kiểm tra hình học và danh tính.
+
 ## 4. Các trường hợp cần nhóm xác nhận
 
 1. Xe lớn chỉ nhìn thấy phần đuôi: ước lượng cuboid theo guideline và bằng chứng nhìn thấy; nhóm xác nhận đã sửa và kiểm tra trên CVAT.
@@ -32,3 +34,7 @@ Phân công theo [TEAM.md](../../TEAM.md); Phase 2: Hiền frame 9–14, Xuân A
 ## 6. Bài học và đề xuất
 
 Nên duy trì sổ ID chung, kiểm tra frame gối và lưu bản gốc cá nhân trước khi chỉnh sửa sau kiểm chéo. Nhóm bổ sung bài học và kết luận thực tế của mình.
+
+## 7. Tình trạng hoàn tất
+
+Bản nhóm Phase 2 đã được tạo và cần kiểm tra trực quan. Chưa đủ căn cứ xác nhận bài nộp hoàn chỉnh: còn thiếu một số tệp Phase 1 cá nhân, bản gốc Phase 2 của STT 1, 2, 5, 6 và thông tin báo cáo. Nguồn dữ liệu và giới hạn của bản tách ghi tại [NGUON_DU_LIEU.md](../../nop_bai/p2/NGUON_DU_LIEU.md). Công cụ kiểm tra trên checkout ghi 14 lỗi và 8 cảnh báo; hai lỗi Phase 1 của STT 3 có tệp trên GitHub nhưng chưa đồng bộ vào checkout.
