@@ -19,10 +19,10 @@ STT là thứ tự làm việc và đồng thời là số trong tên file JSON.
 | STT | Thành viên | Khúc Phase 1 | Vai trò chính | Đầu việc bắt buộc |
 |---:|---|---:|---|---|
 | 1 | HỒ XUÂN HÙNG — Lead | 0–3 | Điều phối, ghép, repo | Fork/public/collaborator; tạo task `P1`; chép các sổ mẫu; chạy `ghep.py`; quản lý commit/push và form Phase 1. |
-| 2 | NGUYỄN KHOA MINH | 3–6 | Giữ guideline | Ghi các ca khó, cách chốt và frame minh họa vào `QUYET_DINH.md`; gán đúng khúc; kiểm chéo STT 3. |
-| 3 | VŨ THỊ NHUNG | 6–9 | Giữ sổ ID | Chuẩn bị quy ước `gid` cho Phase 2 trong `SO_ID.csv`; trong Phase 1 để trống `gid`; kiểm chéo STT 4. |
-| 4 | CAO THỊ THÚY HIỀN | 9–12 | QC | Ghi lỗi kiểm chéo và trạng thái sửa trong `KIEM_CHEO.md`; kiểm chéo STT 5. |
-| 5 | NGUYỄN XUÂN ANH | 12–17 | Kiểm hướng/kích thước | Rà hướng, kích thước tại frame gối; tổng hợp các dòng khác biệt sau khi Lead ghép; kiểm chéo STT 6. |
+| 2 | NGUYỄN KHOA MINH | 3–6 | Giữ guideline | Ghi ca khó vào `QUYET_DINH.md`, kiểm chéo STT 3; Hiền hỗ trợ tổng hợp và chuẩn hóa quyết định. |
+| 3 | VŨ THỊ NHUNG | 6–9 | Giữ sổ ID | Chuẩn bị `SO_ID.csv` cho Phase 2, kiểm chéo STT 4; Hiền kiểm tra danh sách gid trùng/thiếu trước khi ghép. |
+| 4 | CAO THỊ THÚY HIỀN | 9–12 | QC và hỗ trợ liên vai | Ghi `KIEM_CHEO.md`, rà `khac_biet*.csv`, hỗ trợ `QUYET_DINH.md` và kiểm tra `SO_ID.csv`; kiểm chéo STT 5. |
+| 5 | NGUYỄN XUÂN ANH | 12–17 | Kiểm hướng/kích thước | Rà hình học tại frame gối, kiểm chéo STT 6; Hiền hỗ trợ rà lỗi hình học trong CSV sau ghép. |
 | 6 | NGUYỄN ANH THƯ | 17–24 | Báo cáo | Ghi lại số liệu và tiến độ; chuẩn bị nội dung `group_report.md`; kiểm chéo vòng về STT 1. |
 
 ### Nguyên tắc trách nhiệm
@@ -148,3 +148,169 @@ Tập trung vào frame gối `3`, `6`, `9`, `12`, `17` và các vật dễ nhầ
 - [RUBRIC.md](RUBRIC.md) — tiêu chí 100 điểm.
 - [RULES.md](RULES.md) — liêm chính, AI, dữ liệu và bảo mật.
 - [SUBMISSION.md](SUBMISSION.md) — cấu trúc repo và quy định nộp.
+
+## 10. Quy trình bàn giao và nộp bài Phase 1 theo phân công
+
+### 10.1 Sản phẩm bắt buộc
+
+Trước khi nộp Phase 1, thư mục phải có đúng các sản phẩm chính:
+
+```text
+nop_bai/p1/
+  1.json ... 6.json          # bản sau kiểm chéo của từng thành viên
+  nhom.json                  # bản cuboid ghép toàn nhóm
+  goc/
+    1.json ... 6.json        # bản gốc cá nhân trước kiểm chéo
+```
+
+Ngoài ra, ở thư mục gốc phải có `TEAM.md`, `QUYET_DINH.md` và `KIEM_CHEO.md`.
+
+### 10.2 Bàn giao theo từng thành viên
+
+| STT | Thành viên | Khúc phụ trách | File phải bàn giao | Việc phải xác nhận |
+|---:|---|---:|---|---|
+| 1 | HỒ XUÂN HÙNG | `0–3` | `nop_bai/p1/1.json`, `nop_bai/p1/goc/1.json` | Lưu bản gốc, điều phối ghép, chạy tự kiểm, quản lý commit và nộp form. |
+| 2 | NGUYỄN KHOA MINH | `3–6` | `nop_bai/p1/2.json`, `nop_bai/p1/goc/2.json` | Gán đủ khúc, kiểm chéo STT 3, cập nhật `QUYET_DINH.md` khi có ca khó. |
+| 3 | VŨ THỊ NHUNG | `6–9` | `nop_bai/p1/3.json`, `nop_bai/p1/goc/3.json` | Gán đủ khúc, kiểm chéo STT 4, xác nhận `gid` để trống trong Phase 1. |
+| 4 | CAO THỊ THÚY HIỀN | `9–12` | `nop_bai/p1/4.json`, `nop_bai/p1/goc/4.json` | Điều phối QC, ghi `KIEM_CHEO.md`, hỗ trợ Minh/Nhung/Xuân Anh rà quyết định, gid và CSV. |
+| 5 | NGUYỄN XUÂN ANH | `12–17` | `nop_bai/p1/5.json`, `nop_bai/p1/goc/5.json` | Kiểm hướng/kích thước tại frame gối, kiểm chéo STT 6; Hiền hỗ trợ rà lỗi hình học sau ghép. |
+| 6 | NGUYỄN ANH THƯ | `17–24` | `nop_bai/p1/6.json`, `nop_bai/p1/goc/6.json` | Gán đủ khúc, kiểm chéo STT 1, tổng hợp số liệu cho báo cáo nhóm. |
+
+Các khúc gối nhau tại frame `3`, `6`, `9`, `12`, `17`. Người phụ trách phải giữ lại bản gốc trong `goc/` trước khi sửa theo kiểm chéo.
+
+### 10.3 Các bước nộp theo thứ tự
+
+1. **Mỗi thành viên xuất dữ liệu:** dùng `Backup Task` trong CVAT, lấy `annotations.json`, không dùng CVAT XML/COCO/YOLO.
+2. **Đặt file cá nhân:** đổi tên thành `<STT>.json`, chép bản y hệt vào `nop_bai/p1/goc/<STT>.json`.
+3. **Báo bàn giao:** gửi vào nhóm tên file, số cuboid, frame đã làm và xác nhận `gid` đang để trống.
+4. **Kiểm chéo vòng:** STT 1 kiểm STT 2, STT 2 kiểm STT 3, …, STT 6 kiểm STT 1; chủ khúc tự sửa lỗi.
+5. **Lead ghép:** chạy `tools/ghep.py` với đủ 6 file, đọc `khac_biet_p1.csv`, xử lý từng dòng và ghép lại sau khi sửa.
+6. **Tạo file nhóm:** chép kết quả ghép cuối thành `nop_bai/p1/nhom.json`; không dùng file ghép chưa xử lý CSV.
+7. **Tự kiểm:** chạy:
+
+   ```powershell
+   python tools/kiem_tra.py --phase 1 --so-nguoi 6
+   ```
+
+   Chỉ được nộp khi công cụ báo `0 lỗi`.
+
+8. **Kiểm tra Git:** chạy `git status --short`; không được có `data/`, `task.json`, backup zip, file giải nén CVAT, `.env`, token hoặc mật khẩu trong phần chuẩn bị commit.
+9. **Commit mốc Phase 1:** Lead commit với message chính xác `Phase 1` và push lên repo public.
+10. **Nộp form:** Lead tải `nop_bai/p1/nhom.json`, nhập mã 7 ký tự đầu của commit `Phase 1`, link repo và thông tin thành viên.
+11. **Xác nhận sau nộp:** cả nhóm mở repo ở cửa sổ ẩn danh; kiểm tra file `nhom.json` tồn tại, tải được và dung lượng dưới 10 MB.
+
+### 10.4 Checklist xác nhận trước khi bấm Submit
+
+- [ ] Đủ `1.json` đến `6.json`.
+- [ ] Đủ `goc/1.json` đến `goc/6.json` và bản gốc không bị sửa.
+- [ ] `nhom.json` có đủ frame `0–24`, đúng 5 class và chưa có `gid`.
+- [ ] `QUYET_DINH.md` có quyết định từ bước hiệu chỉnh frame 0 và 12.
+- [ ] `KIEM_CHEO.md` có lỗi cụ thể và trạng thái sửa.
+- [ ] `khac_biet_p1.csv` đã được xử lý hết.
+- [ ] `kiem_tra.py --phase 1 --so-nguoi 6` báo `0 lỗi`.
+- [ ] Commit `Phase 1` đã push; ghi đúng 7 ký tự đầu vào form.
+- [ ] File tải lên form là `nop_bai/p1/nhom.json`, không phải backup `.zip`.
+
+## 11. Hướng dẫn triển khai Phase 2 — Tracking và `gid`
+
+Phase 2 bắt đầu **sau khi Phase 1 đã được chốt**. Không mở lại hoặc sửa dữ liệu trong `nop_bai/p1/`.
+
+### 11.1 Chuẩn bị task P2
+
+1. Mọi thành viên chạy `git pull origin main`.
+2. Lead tạo lại backup ghép Phase 1 bằng đủ 6 file cá nhân và `tools/ghep.py`.
+3. Trong CVAT chọn **Tasks → Create from backup**, tải `nhom_p1.zip`.
+4. Đổi tên task mới thành `P2`.
+5. Kiểm tra task P2 có đủ frame `0–24`, 5 class và cuboid Phase 1.
+
+### 11.2 Phân công Phase 2
+
+| STT | Thành viên | Khúc frame | Trách nhiệm Phase 2 |
+|---:|---|---|---|
+| 1 | HỒ XUÂN HÙNG | `0–3` | Gộp Track khúc đầu, cấp `gid` đầu tiên, giữ `SO_ID.csv`, ghép và quản lý repo. |
+| 2 | NGUYỄN KHOA MINH | `3–6` | Nhận `gid` ở frame gối, cấp số mới, ghi ca khó; Hiền hỗ trợ tổng hợp quyết định. |
+| 3 | VŨ THỊ NHUNG | `6–9` | Nhận/gán `gid` theo `SO_ID.csv`, kiểm tra Track; Hiền rà trùng/thiếu gid. |
+| 4 | CAO THỊ THÚY HIỀN | `9–14` | QC Track, `KIEM_CHEO.md`, rà `khac_biet_p2.csv` và hỗ trợ kiểm ID/hình học. |
+| 5 | NGUYỄN XUÂN ANH | `14–17` | Kiểm kích thước, hướng và màu Instance; Hiền hỗ trợ xử lý lỗi hình học trong CSV. |
+| 6 | NGUYỄN ANH THƯ | `17–24` | Gộp Track khúc cuối, kiểm chéo STT 1 và tổng hợp số liệu báo cáo. |
+
+Phase 2 dùng khúc riêng này, **không thay đổi** khúc Phase 1 đã nộp. Các frame gối Phase 2 là `3`, `6`, `9`, `14`, `17`.
+
+### 11.3 Cách gộp cuboid thành Track
+
+Trong task `P2`, mỗi thành viên chỉ thao tác trên khúc được giao:
+
+1. Với vật xuất hiện ở từ 2 frame trở lên, nhấn `M` hoặc chọn **Merge**.
+2. Chọn cuboid của cùng một vật lần lượt qua tất cả frame vật xuất hiện trong khúc.
+3. Nhấn `M` để hoàn tất. Kiểm tra bảng Objects đã chuyển thành `CUBOID TRACK`.
+4. Vật chỉ xuất hiện một frame ở biên khúc thì giữ `CUBOID SHAPE`; vẫn điền `gid`.
+5. Nếu vật bị che hoàn toàn nhưng còn trong scene, giữ cùng Track, bật **Occluded** bằng `Q` hoặc `/` ở frame nội suy.
+6. Khi vật rời vùng quan sát, bật **Outside** bằng `O`.
+7. Không dùng **Group (`G`)** thay cho Track.
+8. Bật **Color by → Instance**, tua toàn bộ khúc để phát hiện đổi màu bất thường.
+
+### 11.4 Quy tắc cấp `gid`
+
+- `gid` là số nguyên dương liên tiếp: `1`, `2`, `3`…
+- Một vật ngoài đời chỉ có một `gid` từ lúc xuất hiện đến lúc kết thúc.
+- Không đổi class hoặc kích thước tùy tiện trong cùng một Track.
+- STT 1 cấp các `gid` mới đầu tiên và ghi ngay vào [SO_ID.csv](SO_ID.csv).
+- Thành viên tiếp theo phải nhận diện vật ở frame gối và giữ nguyên `gid` trước khi cấp số mới.
+- Mỗi dòng `SO_ID.csv` ghi: `gid`, `lop`, mô tả nhận dạng, frame đầu, frame cuối, người cấp.
+- Nếu không chắc vật quay lại là vật cũ, không tự nối; ghi ca đó vào [QUYET_DINH.md](QUYET_DINH.md) để nhóm chốt.
+
+### 11.5 Xuất và bàn giao Phase 2
+
+Mỗi thành viên lưu bằng `Ctrl+S`, chọn **Backup Task**, chờ request `Finished`, lấy `annotations.json` và bàn giao:
+
+```text
+nop_bai/p2/<STT>.json
+nop_bai/p2/goc/<STT>.json
+```
+
+Bản trong `goc/` phải được chép trước khi sửa theo kiểm chéo. Không commit backup `.zip`, `data/`, `task.json` hoặc dữ liệu giải nén CVAT.
+
+### 11.6 Lead ghép, QC và chốt Phase 2
+
+Lead chạy:
+
+```powershell
+python tools/ghep.py `
+  nop_bai/p2/1.json `
+  nop_bai/p2/2.json `
+  nop_bai/p2/3.json `
+  nop_bai/p2/4.json `
+  nop_bai/p2/5.json `
+  nop_bai/p2/6.json `
+  --goc cvat/d26_nhom_backup.zip `
+  --ra nhom_p2.zip `
+  --bao-cao khac_biet_p2.csv `
+  --track
+```
+
+Sau khi ghép:
+
+1. Xử lý hết dòng trong `khac_biet_p2.csv`.
+2. Kiểm tra các lỗi: thiếu `gid`, khác `gid`, một `gid` cho hai vật, một `gid` có nhiều class.
+3. Mở `nhom_p2.zip` trong CVAT và tua đủ 25 frame với **Color by → Instance**.
+4. Kiểm tra đặc biệt frame nối `3`, `6`, `9`, `12`, `17`.
+5. Chép kết quả thành `nop_bai/p2/nhom.json`.
+6. Chạy:
+
+   ```powershell
+   python tools/kiem_tra.py --phase 2 --so-nguoi 6
+   ```
+
+7. Chỉ commit khi công cụ báo `0 lỗi`.
+
+### 11.7 Checklist hoàn thành Phase 2
+
+- [ ] Task P2 được tạo từ kết quả Phase 1 đã ghép.
+- [ ] Đủ `nop_bai/p2/1.json` đến `6.json`.
+- [ ] Đủ `nop_bai/p2/goc/1.json` đến `6.json`.
+- [ ] Tất cả vật đủ điều kiện đã được gộp Track hoặc giữ Shape 1-frame đúng quy định.
+- [ ] `SO_ID.csv` có đầy đủ `gid` và không trùng vật/class.
+- [ ] Không còn lỗi trong `khac_biet_p2.csv`.
+- [ ] `nop_bai/p2/nhom.json` đã được tua kiểm đủ 25 frame.
+- [ ] `tools/kiem_tra.py --phase 2 --so-nguoi 6` báo `0 lỗi`.
+- [ ] Báo cáo nhóm và báo cáo cá nhân đã cập nhật đóng góp Phase 2.
