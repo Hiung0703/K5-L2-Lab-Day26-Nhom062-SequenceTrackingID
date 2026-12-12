@@ -210,3 +210,105 @@ Các khúc gối nhau tại frame `3`, `6`, `9`, `12`, `17`. Người phụ trá
 - [ ] `kiem_tra.py --phase 1 --so-nguoi 6` báo `0 lỗi`.
 - [ ] Commit `Phase 1` đã push; ghi đúng 7 ký tự đầu vào form.
 - [ ] File tải lên form là `nop_bai/p1/nhom.json`, không phải backup `.zip`.
+
+## 11. Hướng dẫn triển khai Phase 2 — Tracking và `gid`
+
+Phase 2 bắt đầu **sau khi Phase 1 đã được chốt**. Không mở lại hoặc sửa dữ liệu trong `nop_bai/p1/`.
+
+### 11.1 Chuẩn bị task P2
+
+1. Mọi thành viên chạy `git pull origin main`.
+2. Lead tạo lại backup ghép Phase 1 bằng đủ 6 file cá nhân và `tools/ghep.py`.
+3. Trong CVAT chọn **Tasks → Create from backup**, tải `nhom_p1.zip`.
+4. Đổi tên task mới thành `P2`.
+5. Kiểm tra task P2 có đủ frame `0–24`, 5 class và cuboid Phase 1.
+
+### 11.2 Phân công Phase 2
+
+| STT | Thành viên | Khúc frame | Trách nhiệm Phase 2 |
+|---:|---|---|---|
+| 1 | HỒ XUÂN HÙNG | `0–3` | Gộp Track khúc đầu, cấp `gid` đầu tiên, giữ `SO_ID.csv`, ghép và quản lý repo. |
+| 2 | NGUYỄN KHOA MINH | `3–6` | Nhận `gid` ở frame gối từ STT 1, cấp số mới, ghi ca khó vào `QUYET_DINH.md`. |
+| 3 | VŨ THỊ NHUNG | `6–9` | Nhận/gán `gid` theo `SO_ID.csv`, kiểm tra tính liên tục của Track. |
+| 4 | CAO THỊ THÚY HIỀN | `9–12` | QC Track, kiểm tra lỗi đổi ID và ghi vào `KIEM_CHEO.md`. |
+| 5 | NGUYỄN XUÂN ANH | `12–17` | Kiểm kích thước, hướng và màu Instance tại các frame nối. |
+| 6 | NGUYỄN ANH THƯ | `17–24` | Gộp Track khúc cuối, kiểm chéo STT 1 và tổng hợp số liệu báo cáo. |
+
+### 11.3 Cách gộp cuboid thành Track
+
+Trong task `P2`, mỗi thành viên chỉ thao tác trên khúc được giao:
+
+1. Với vật xuất hiện ở từ 2 frame trở lên, nhấn `M` hoặc chọn **Merge**.
+2. Chọn cuboid của cùng một vật lần lượt qua tất cả frame vật xuất hiện trong khúc.
+3. Nhấn `M` để hoàn tất. Kiểm tra bảng Objects đã chuyển thành `CUBOID TRACK`.
+4. Vật chỉ xuất hiện một frame ở biên khúc thì giữ `CUBOID SHAPE`; vẫn điền `gid`.
+5. Nếu vật bị che hoàn toàn nhưng còn trong scene, giữ cùng Track, bật **Occluded** bằng `Q` hoặc `/` ở frame nội suy.
+6. Khi vật rời vùng quan sát, bật **Outside** bằng `O`.
+7. Không dùng **Group (`G`)** thay cho Track.
+8. Bật **Color by → Instance**, tua toàn bộ khúc để phát hiện đổi màu bất thường.
+
+### 11.4 Quy tắc cấp `gid`
+
+- `gid` là số nguyên dương liên tiếp: `1`, `2`, `3`…
+- Một vật ngoài đời chỉ có một `gid` từ lúc xuất hiện đến lúc kết thúc.
+- Không đổi class hoặc kích thước tùy tiện trong cùng một Track.
+- STT 1 cấp các `gid` mới đầu tiên và ghi ngay vào [SO_ID.csv](SO_ID.csv).
+- Thành viên tiếp theo phải nhận diện vật ở frame gối và giữ nguyên `gid` trước khi cấp số mới.
+- Mỗi dòng `SO_ID.csv` ghi: `gid`, `lop`, mô tả nhận dạng, frame đầu, frame cuối, người cấp.
+- Nếu không chắc vật quay lại là vật cũ, không tự nối; ghi ca đó vào [QUYET_DINH.md](QUYET_DINH.md) để nhóm chốt.
+
+### 11.5 Xuất và bàn giao Phase 2
+
+Mỗi thành viên lưu bằng `Ctrl+S`, chọn **Backup Task**, chờ request `Finished`, lấy `annotations.json` và bàn giao:
+
+```text
+nop_bai/p2/<STT>.json
+nop_bai/p2/goc/<STT>.json
+```
+
+Bản trong `goc/` phải được chép trước khi sửa theo kiểm chéo. Không commit backup `.zip`, `data/`, `task.json` hoặc dữ liệu giải nén CVAT.
+
+### 11.6 Lead ghép, QC và chốt Phase 2
+
+Lead chạy:
+
+```powershell
+python tools/ghep.py `
+  nop_bai/p2/1.json `
+  nop_bai/p2/2.json `
+  nop_bai/p2/3.json `
+  nop_bai/p2/4.json `
+  nop_bai/p2/5.json `
+  nop_bai/p2/6.json `
+  --goc cvat/d26_nhom_backup.zip `
+  --ra nhom_p2.zip `
+  --bao-cao khac_biet_p2.csv `
+  --track
+```
+
+Sau khi ghép:
+
+1. Xử lý hết dòng trong `khac_biet_p2.csv`.
+2. Kiểm tra các lỗi: thiếu `gid`, khác `gid`, một `gid` cho hai vật, một `gid` có nhiều class.
+3. Mở `nhom_p2.zip` trong CVAT và tua đủ 25 frame với **Color by → Instance**.
+4. Kiểm tra đặc biệt frame nối `3`, `6`, `9`, `12`, `17`.
+5. Chép kết quả thành `nop_bai/p2/nhom.json`.
+6. Chạy:
+
+   ```powershell
+   python tools/kiem_tra.py --phase 2 --so-nguoi 6
+   ```
+
+7. Chỉ commit khi công cụ báo `0 lỗi`.
+
+### 11.7 Checklist hoàn thành Phase 2
+
+- [ ] Task P2 được tạo từ kết quả Phase 1 đã ghép.
+- [ ] Đủ `nop_bai/p2/1.json` đến `6.json`.
+- [ ] Đủ `nop_bai/p2/goc/1.json` đến `6.json`.
+- [ ] Tất cả vật đủ điều kiện đã được gộp Track hoặc giữ Shape 1-frame đúng quy định.
+- [ ] `SO_ID.csv` có đầy đủ `gid` và không trùng vật/class.
+- [ ] Không còn lỗi trong `khac_biet_p2.csv`.
+- [ ] `nop_bai/p2/nhom.json` đã được tua kiểm đủ 25 frame.
+- [ ] `tools/kiem_tra.py --phase 2 --so-nguoi 6` báo `0 lỗi`.
+- [ ] Báo cáo nhóm và báo cáo cá nhân đã cập nhật đóng góp Phase 2.
