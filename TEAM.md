@@ -2,8 +2,8 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm:
-- Lớp / Level:
+- Tên nhóm: Nhom062
+- Lớp / Level: K5-L2 (xác nhận lại với Coach nếu lớp được công bố khác)
 - Repo nhóm: `K5-<Level>-DAY26-<TenNhom>-SequenceTrackingID`
 
 ## Thành viên
@@ -12,12 +12,14 @@ Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nh�
 
 | STT | Họ tên | MSSV | Email | Khúc (frame) | Vai trò |
 | --: | ------ | ---- | ----- | ------------ | ------- |
-|   1 | ...    | ...  | ...   | 0–4          | Trưởng nhóm |
-|   2 | ...    | ...  | ...   | 4–9          | Giữ guideline |
-|   3 | ...    | ...  | ...   | 9–15         | Giữ sổ ID |
-|   4 | ...    | ...  | ...   | 15–24        | QC (kiêm viết báo cáo & kiểm hướng/kích thước nếu nhóm 4) |
+|   1 | HỒ XUÂN HÙNG | 2A202603062 | hohung16124@gmail.com | 0–3 | Trưởng nhóm, ghép tệp, quản lý repo |
+|   2 | NGUYỄN KHOA MINH | 2A202603160 | nguyenkhoaminh0104@gmail.com | 3–6 | Giữ guideline, ghi `QUYET_DINH.md` |
+|   3 | VŨ THỊ NHUNG | 2A202603156 | vuthinhung061005@gmail.com | 6–9 | Giữ sổ ID, ghi `SO_ID.csv` |
+|   4 | CAO THỊ THÚY HIỀN | 2A202603193 | hiwn1222@gmail.com | 9–12 | QC, ghi `KIEM_CHEO.md` |
+|   5 | NGUYỄN XUÂN ANH | 2A202603117 | anhhnguyenkaz@gmail.com | 12–17 | Kiểm hướng và kích thước |
+|   6 | NGUYỄN ANH THƯ | 2A202603084 | 26ai.thuna@vinuni.edu.vn | 17–24 | Viết báo cáo nhóm |
 
-*(Nếu nhóm 5 hoặc 6 người, thêm dòng 5, 6 và cập nhật cột `Khúc (frame)` đúng theo bảng chia khúc trong `PHOI_HOP.md`.)*
+*STT được sắp theo thứ tự khúc frame để khớp với `1.json`…`6.json`; thông tin thành viên lấy theo danh sách nhóm đã cung cấp.*
 
 ## Cá nhân
 
