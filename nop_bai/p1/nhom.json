@@ -8036,6 +8036,57 @@
                        "z_order":  0,
                        "rotation":  0.0,
                        "points":  [
+                                      31.71291391018927,
+                                      6.241462562772311,
+                                      -1.071097719404995,
+                                      0.0,
+                                      0.0,
+                                      -3.122442078064646,
+                                      3.6290118343163114,
+                                      1.9261799044725807,
+                                      1.6780381936025812,
+                                      0.0,
+                                      0.0,
+                                      0.0,
+                                      0.0,
+                                      0.0,
+                                      0.0,
+                                      0.0
+                                  ],
+                       "group":  0,
+                       "source":  "manual",
+                       "frame":  9,
+                       "attributes":  [
+                                          {
+                                              "value":  "0",
+                                              "name":  "occlusion"
+                                          },
+                                          {
+                                              "value":  "không",
+                                              "name":  "truncated"
+                                          },
+                                          {
+                                              "value":  "không",
+                                              "name":  "uncertain"
+                                          },
+                                          {
+                                              "value":  "",
+                                              "name":  "gid"
+                                          }
+                                      ],
+                       "score":  1.0,
+                       "elements":  [
+
+                                    ],
+                       "label":  "Car"
+                   },
+                   {
+                       "type":  "cuboid",
+                       "occluded":  false,
+                       "outside":  false,
+                       "z_order":  0,
+                       "rotation":  0.0,
+                       "points":  [
                                       23.402357211022277,
                                       8.55083940055738,
                                       -0.7928413578199682,
