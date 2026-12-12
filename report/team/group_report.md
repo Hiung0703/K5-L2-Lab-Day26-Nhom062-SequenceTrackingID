@@ -37,4 +37,4 @@ Nên duy trì sổ ID chung, kiểm tra frame gối và lưu bản gốc cá nh�
 
 ## 7. Tình trạng hoàn tất
 
-Bản nhóm Phase 2 đã được tạo và cần kiểm tra trực quan. Chưa đủ căn cứ xác nhận bài nộp hoàn chỉnh: còn thiếu một số tệp Phase 1 cá nhân, bản gốc Phase 2 của STT 1, 2, 5, 6 và thông tin báo cáo. Nguồn dữ liệu và giới hạn của bản tách ghi tại [NGUON_DU_LIEU.md](../../nop_bai/p2/NGUON_DU_LIEU.md). Công cụ kiểm tra trên checkout ghi 14 lỗi và 8 cảnh báo; hai lỗi Phase 1 của STT 3 có tệp trên GitHub nhưng chưa đồng bộ vào checkout.
+Bản nhóm Phase 2 đã được tạo và cần kiểm tra trực quan. Các tệp `goc/` của STT 1, 2, 5, 6 là bản sao sau chỉnh sửa, không phải bản gốc trước kiểm chéo; chưa đủ căn cứ xác nhận bài nộp hoàn chỉnh. Còn thiếu một số tệp Phase 1 cá nhân và thông tin báo cáo. Nguồn dữ liệu và giới hạn của bản tách ghi tại [NGUON_DU_LIEU.md](../../nop_bai/p2/NGUON_DU_LIEU.md).

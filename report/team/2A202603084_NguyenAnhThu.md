@@ -9,4 +9,4 @@
 
 ## Minh chứng và xác nhận
 
-Chưa có bản gốc cá nhân trong `nop_bai/p2/goc/6.json` và các tệp Phase 1 STT 6 theo lần kiểm tra repo. Thành viên cần bổ sung minh chứng, xác nhận đóng góp và viết bài học cá nhân trước khi nộp.
+`nop_bai/p2/goc/6.json` là bản sao của khúc task chung sau chỉnh sửa, không phải bản gốc cá nhân trước kiểm chéo. Các tệp Phase 1 STT 6 chưa có theo lần kiểm tra repo. Thành viên cần bổ sung minh chứng, xác nhận đóng góp và viết bài học cá nhân trước khi nộp.

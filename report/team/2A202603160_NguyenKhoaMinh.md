@@ -8,4 +8,4 @@
 
 ## Minh chứng và xác nhận
 
-Chưa có bản gốc cá nhân trong `nop_bai/p2/goc/2.json` và các tệp Phase 1 STT 2 theo lần kiểm tra repo. Thành viên cần bổ sung minh chứng và xác nhận các việc thực tế đã thực hiện, kết quả kiểm chéo và bài học cá nhân trước khi nộp.
+`nop_bai/p2/goc/2.json` là bản sao của khúc task chung sau chỉnh sửa, không phải bản gốc cá nhân trước kiểm chéo. Các tệp Phase 1 STT 2 chưa có theo lần kiểm tra repo. Thành viên cần bổ sung minh chứng và xác nhận công việc, kết quả kiểm chéo và bài học cá nhân trước khi nộp.

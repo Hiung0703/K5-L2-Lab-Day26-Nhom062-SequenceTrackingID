@@ -16,7 +16,7 @@
 
 - Phase 1: [bản cá nhân STT 1](../../nop_bai/p1/1.json) và [bản gốc](../../nop_bai/p1/goc/1.json).
 - Phase 2: [khúc 0–3](../../nop_bai/p2/1.json) và [bản ghép nhóm](../../nop_bai/p2/nhom.json). Khúc 0–3 được tách từ task chung, không phải bản gốc cá nhân trước kiểm chéo; nguồn được ghi tại [NGUON_DU_LIEU.md](../../nop_bai/p2/NGUON_DU_LIEU.md).
-- Chưa có bản `nop_bai/p2/goc/1.json` từ trước kiểm chéo. Không thể khôi phục nguồn gốc đó từ bản đã sửa.
+- `nop_bai/p2/goc/1.json` là bản sao từ khúc task chung sau chỉnh sửa, không phải bản lưu cá nhân trước kiểm chéo.
 
 ## 4. Bài học
 
