@@ -79,7 +79,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\tools\tao_task_p1.ps1
 ```
 
-Script gọi `cvat-cli task create-from-backup`, không lưu mật khẩu/token và tự dừng nếu server không phải `2.81.0`. Nếu CVAT báo phiên bản khác, không dùng `-AllowOtherVersion` cho bài này; hãy chuyển Docker về tag `v2.81.0`. Sau khi request ở trang **Requests** báo `Finished`, mở task vừa tạo và đổi tên thành `P1`.
+Script gọi `cvat-cli task create-from-backup`, không lưu mật khẩu/token và dùng được với phiên bản CVAT đang chạy. Sau khi request ở trang **Requests** báo `Finished`, mở task vừa tạo và đổi tên thành `P1`.
 
 1. Mở task `P1`, chọn cuboid và chế độ **Shape**.
 2. Làm đúng khúc của mình, kể cả frame gối; không tự ý làm thay toàn chuỗi.
