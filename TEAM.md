@@ -4,7 +4,7 @@
 
 - Tên nhóm: Nhom062
 - Lớp / Level: K5-L2 (xác nhận lại với Coach nếu lớp được công bố khác)
-- Repo nhóm: `K5-<Level>-DAY26-<TenNhom>-SequenceTrackingID`
+- Repo nhóm: `K5-L2-Lab-Day26-Nhom062-SequenceTrackingID`
 
 ## Thành viên
 
@@ -27,13 +27,7 @@ Phase 1 giữ nguyên khúc trong bảng trên. Phase 2 phân công: STT 1 **0�
 
 ## Cá nhân
 
-Mỗi thành viên đồng thời tạo một báo cáo riêng trong `report/team/` theo dạng:
-
-```text
-report/team/<MSSV>_<HoTen>.md
-```
-
-Ví dụ: `report/team/20241234_NguyenVanAn.md`.
+Mỗi thành viên tạo báo cáo riêng trong `report/team/` theo mã số học viên và họ tên không dấu, ví dụ `20241234_NguyenVanAn.md`.
 
 ### Cao Thị Thúy Hiền - 2A202603193
 
@@ -41,8 +35,4 @@ Ví dụ: `report/team/20241234_NguyenVanAn.md`.
 - **Vai trò:** QC chính, hỗ trợ guideline và sổ ID, gộp Track trong khúc phụ trách.
 - **Bằng chứng:** `nop_bai/p2/goc/4.json`, `nop_bai/p2/4.json`, `KIEM_CHEO.md` và báo cáo cá nhân.
 
-### <HoVaTen>-<MSSV>
-
-- **STT & khúc phụ trách:** ...
-- **Vai trò & phần việc cụ thể:** ...
-- **Bằng chứng:** `nop_bai/p1/goc/<số>.json`, `nop_bai/p2/goc/<số>.json`, các dòng đã ghi trong `QUYET_DINH.md` / `KIEM_CHEO.md` / `SO_ID.csv`.
+Các thành viên còn lại bổ sung thông tin cá nhân và minh chứng thực tế trong báo cáo riêng.
