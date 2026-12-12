@@ -15,8 +15,20 @@ Guideline là chuẩn chung. Gặp ca chưa có trong đây thì nhóm chốt m�
 Gán vật **nhìn thấy trong ảnh camera**, cách xe ghi hình tối đa **40 m**, có từ **10 điểm LiDAR** trở lên.
 Không gán bóng phản chiếu.
 
-Kích thước tham khảo (dài × rộng × cao, mét), chỉ để phát hiện khối vẽ sai rõ ràng:
-Car 4 × 1,8 × 1,5 · Van 4,8 × 1,9 × 2 · Truck từ 6 × 2,3 × 2,8 · Pedestrian 0,6 × 0,6 × 1,75 · Cyclist 1,8 × 0,7 × 1,7.
+Kích thước tham khảo (dài × rộng × cao, mét) chỉ để phát hiện khối vẽ sai rõ ràng. Point cloud, ảnh camera và frame nhìn rõ nhất vẫn là bằng chứng chính:
+
+| Lớp | Khoảng tham khảo (dài × rộng × cao, m) | Mốc thường dùng khi điểm thưa |
+|---|---:|---:|
+| `Car` sedan/hatchback | `3,8–5,0 × 1,7–1,9 × 1,4–1,6` | `4,2 × 1,8 × 1,5` |
+| `Car` SUV/MPV | `4,4–5,3 × 1,8–2,1 × 1,65–2,1` | `4,8 × 1,9 × 1,8` |
+| `Van` xe thùng kín/minibus nhỏ | `4,5–7,5 × 1,8–2,4 × 1,9–3,0` | `4,8 × 1,9 × 2,0` |
+| `Truck` xe tải/đầu kéo | `6,0–12,0 × 2,3–2,6 × 2,8–4,0` | `6,5 × 2,4 × 3,0` |
+| `Pedestrian` người lớn | `0,4–0,9 × 0,5–0,9 × 1,5–1,95` | `0,6 × 0,6 × 1,75` |
+| `Cyclist` người đang ngồi trên xe đạp, một khối | `1,6–2,3 × 0,6–1,0 × 1,5–2,0` | `1,8 × 0,7 × 1,7` |
+
+**Cách dùng bảng khi chỉ thấy phần đầu hoặc một phần vật:** không co cuboid theo số điểm đang nhìn thấy. Đối chiếu frame trước/sau và frame nhìn rõ nhất; chọn khoảng phù hợp với loại vật, sau đó chỉnh theo điểm LiDAR. Nếu chỉ thấy khoảng 15–20% thể tích nhưng có thể suy luận chắc chắn từ các frame lân cận thì vẫn vẽ đủ kích thước thật và đặt `uncertain = có` nếu cần. Nếu không đủ cơ sở để biết vật kết thúc ở đâu, không tự đoán; ghi vào `QUYET_DINH.md` để nhóm review.
+
+Các khoảng trên là **sanity check**, không phải kích thước bắt buộc cho mọi vật. Khi chấm Phase 1, kích thước cuối cùng phải bám vật thật và nằm trong ngưỡng sai lệch của rubric; không kéo box rộng chỉ để lọt vào khoảng tham khảo.
 
 ## 2. Vẽ khối thế nào
 
